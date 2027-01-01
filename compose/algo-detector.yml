@@ -1,0 +1,312 @@
+services:
+  algo-detector-binance-futures:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - algo-detector
+    env_file:
+    - ../config/algo-detector.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/algo_detector?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: binance
+      MARKET_TYPE: futures
+      WS_URL: wss://fstream.binance.com/market/ws
+
+  algo-detector-binance-spot:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - algo-detector
+    env_file:
+    - ../config/algo-detector.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/algo_detector?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: binance
+      MARKET_TYPE: spot
+      WS_URL: wss://stream.binance.com/ws
+
+  algo-detector-bybit-linear:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - algo-detector
+    profiles:
+    - bybit
+    env_file:
+    - ../config/algo-detector.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/algo_detector?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: bybit
+      MARKET_TYPE: linear
+      WS_URL: wss://stream.bybit.com/v5/public/linear
+
+  algo-detector-bybit-spot:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - algo-detector
+    profiles:
+    - bybit
+    env_file:
+    - ../config/algo-detector.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/algo_detector?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: bybit
+      MARKET_TYPE: spot
+      WS_URL: wss://stream.bybit.com/v5/public/spot
+
+  algo-detector-okx-swap:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - algo-detector
+    profiles:
+    - okx
+    env_file:
+    - ../config/algo-detector.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/algo_detector?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: okx
+      MARKET_TYPE: swap
+      WS_URL: wss://ws.okx.com:8443/ws/v5/public
+
+  algo-detector-okx-spot:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - algo-detector
+    profiles:
+    - okx
+    env_file:
+    - ../config/algo-detector.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/algo_detector?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: okx
+      MARKET_TYPE: spot
+      WS_URL: wss://ws.okx.com:8443/ws/v5/public
+
+  algo-detector-gate-futures:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - algo-detector
+    profiles:
+    - gate
+    env_file:
+    - ../config/algo-detector.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/algo_detector?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: gate
+      MARKET_TYPE: futures
+      WS_URL: wss://fx-ws.gateio.ws/v4/ws/usdt
+
+  algo-detector-gate-spot:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - algo-detector
+    profiles:
+    - gate
+    env_file:
+    - ../config/algo-detector.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/algo_detector?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: gate
+      MARKET_TYPE: spot
+      WS_URL: wss://api.gateio.ws/ws/v4/
+
+  algo-detector-aster-futures:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - algo-detector
+    profiles:
+    - aster
+    env_file:
+    - ../config/algo-detector.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/algo_detector?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: aster
+      MARKET_TYPE: futures
+      WS_URL: wss://fstream.asterdex.com/ws
+
+  algo-detector-aster-spot:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - algo-detector
+    profiles:
+    - aster
+    env_file:
+    - ../config/algo-detector.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/algo_detector?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: aster
+      MARKET_TYPE: spot
+      WS_URL: wss://sstream.asterdex.com/ws
+
+  algo-detector-bitget-futures:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - algo-detector
+    profiles:
+    - bitget
+    env_file:
+    - ../config/algo-detector.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/algo_detector?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: bitget
+      MARKET_TYPE: futures
+      WS_URL: wss://ws.bitget.com/v2/ws/public
+      SYMBOLS_PER_CONNECTION: "500"
+
+  algo-detector-bitget-spot:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - algo-detector
+    profiles:
+    - bitget
+    env_file:
+    - ../config/algo-detector.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/algo_detector?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: bitget
+      MARKET_TYPE: spot
+      WS_URL: wss://ws.bitget.com/v2/ws/public
+      SYMBOLS_PER_CONNECTION: "500"
+
+  algo-detector-kucoin-futures:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - algo-detector
+    profiles:
+    - kucoin
+    env_file:
+    - ../config/algo-detector.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/algo_detector?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: kucoin
+      MARKET_TYPE: futures
+      WS_URL: wss://x-push-futures.kucoin.com
+      SYMBOLS_PER_CONNECTION: "60"
+
+  algo-detector-kucoin-spot:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - algo-detector
+    profiles:
+    - kucoin
+    env_file:
+    - ../config/algo-detector.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/algo_detector?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: kucoin
+      MARKET_TYPE: spot
+      WS_URL: wss://x-push-spot.kucoin.com
+      SYMBOLS_PER_CONNECTION: "60"
+
+  algo-detector-hyperliquid-futures:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - algo-detector
+    profiles:
+    - hyperliquid
+    env_file:
+    - ../config/algo-detector.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/algo_detector?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: hyperliquid
+      MARKET_TYPE: futures
+      WS_URL: wss://api.hyperliquid.xyz/ws
+      SYMBOLS_PER_CONNECTION: "200"
+
+  algo-detector-api:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - algo-detector-api
+    env_file:
+    - ../config/algo-detector.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/algo_detector?sslmode=disable&pool_max_conns=8

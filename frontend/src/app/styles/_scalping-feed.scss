@@ -1,0 +1,297 @@
+.app-page.app-page {
+  & .scalping-feed {
+    display: flex;
+    flex-direction: column;
+  }
+
+  & .scalping-feed__row {
+    display: grid;
+    grid-template-columns: auto auto auto auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 6px;
+    border-bottom: 1px solid color-mix(in srgb, var(--app-border), transparent 60%);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    cursor: pointer;
+    text-align: left;
+
+    &:hover {
+      background: color-mix(in srgb, var(--app-text), transparent 94%);
+    }
+  }
+
+  & .scalping-feed__time {
+    color: var(--app-muted);
+    font-size: var(--scalping-head-size-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  & .scalping-feed__exchanges {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  & .scalping-feed__merged-logo {
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+    object-fit: contain;
+    opacity: 0.75;
+  }
+
+  & .scalping-feed__logo {
+    width: 14px;
+    height: 14px;
+    display: block;
+    object-fit: contain;
+  }
+
+  & .scalping-feed__base {
+    max-width: 76px;
+    overflow: hidden;
+    color: var(--app-text);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-overflow: ellipsis;
+  }
+
+  & .scalping-feed__percent {
+    max-width: 96px;
+    overflow: hidden;
+    font-weight: 600;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    text-overflow: ellipsis;
+  }
+
+  & .scalping-feed__type {
+    flex-shrink: 0;
+    text-align: right;
+    color: var(--app-muted);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  & .scalping-feed__descriptor {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--app-muted);
+    text-overflow: ellipsis;
+  }
+
+  & .scalping-feed__value {
+    font-weight: 600;
+    text-align: right;
+  }
+
+  & .scalping-feed__value_up {
+    color: var(--app-success);
+  }
+
+  & .scalping-feed__value_down {
+    color: var(--app-danger);
+  }
+
+  & .scalping-feed__value_neutral {
+    color: var(--app-text);
+  }
+
+  & .scalping-feed__hint {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 12px;
+    height: 12px;
+    border: 1px solid var(--app-border);
+    border-radius: 50%;
+    color: var(--app-muted);
+    font-family: var(--scalping-head-font);
+    font-size: 9px;
+    line-height: 1;
+    cursor: help;
+  }
+
+  & .scalping-feed__market {
+    color: var(--app-muted);
+    font-family: var(--scalping-head-font);
+    font-size: var(--scalping-head-size-sm);
+    line-height: 1;
+  }
+
+  & .scalping-feed_ignorable .scalping-feed__row {
+    grid-template-columns: auto auto auto auto minmax(0, 1fr) auto 16px;
+  }
+
+  & .scalping-feed_terminals .scalping-feed__row {
+    grid-template-columns: auto auto auto auto minmax(0, 1fr) auto auto;
+  }
+
+  & .scalping-feed_terminals.scalping-feed_ignorable .scalping-feed__row {
+    grid-template-columns: auto auto auto auto minmax(0, 1fr) auto auto 16px;
+  }
+
+  & .scalping-feed__terminals {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  & .scalping-feed__terminals .vataga-button,
+  & .scalping-feed__terminals .tigertrade-button {
+    width: 16px;
+    height: 16px;
+  }
+
+  & .scalping-feed__terminals .vataga-button__icon {
+    width: 8px;
+    height: 10px;
+  }
+
+  & .scalping-feed__terminals .tigertrade-button__icon {
+    width: 10px;
+    height: 10px;
+  }
+
+  & .scalping-feed__ignore {
+    --ui-term-icon-button-radius: var(--app-radius-sm);
+    opacity: 0;
+    transition: opacity 0.1s ease;
+  }
+
+  & .scalping-feed__row:hover .scalping-feed__ignore,
+  & .scalping-feed__ignore:focus-visible {
+    opacity: 1;
+  }
+
+  & .scalping-twap {
+    display: flex;
+    flex-direction: column;
+  }
+
+  & .scalping-twap__row {
+    padding: 4px 6px 5px;
+    border-bottom: 1px solid color-mix(in srgb, var(--app-border), transparent 60%);
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+
+    &:hover {
+      background: color-mix(in srgb, var(--app-text), transparent 94%);
+    }
+  }
+
+  & .scalping-twap__row:hover .scalping-feed__ignore,
+  & .scalping-twap__row .scalping-feed__ignore:focus-visible {
+    opacity: 1;
+  }
+
+  & .scalping-twap__top {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    white-space: nowrap;
+  }
+
+  & .scalping-twap__side {
+    flex-shrink: 0;
+    padding: 0 3px;
+    border-radius: var(--app-radius-sm);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 14px;
+  }
+
+  & .scalping-twap__side_buy {
+    background: color-mix(in srgb, var(--app-success), transparent 86%);
+    color: var(--app-success);
+  }
+
+  & .scalping-twap__side_sell {
+    background: color-mix(in srgb, var(--app-danger), transparent 86%);
+    color: var(--app-danger);
+  }
+
+  & .scalping-twap__terminals {
+    margin-left: auto;
+  }
+
+  & .scalping-twap__top > .scalping-feed__base + .scalping-feed__ignore {
+    margin-left: auto;
+  }
+
+  & .scalping-twap__stats {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 1px 6px;
+    margin: 4px 0 0;
+    font-size: var(--scalping-head-size-sm);
+    white-space: nowrap;
+  }
+
+  & .scalping-twap__stats dt {
+    color: var(--app-muted);
+  }
+
+  & .scalping-twap__stats dd {
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    color: var(--app-text);
+    font-variant-numeric: tabular-nums;
+    text-overflow: ellipsis;
+  }
+
+  & .scalping-twap__flags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    margin-top: 4px;
+  }
+
+  & .scalping-twap__bottom {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 4px;
+    white-space: nowrap;
+  }
+
+  & .scalping-twap__bar {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    height: 3px;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--app-text), transparent 88%);
+    overflow: hidden;
+  }
+
+  & .scalping-twap__bar-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    border-radius: 2px;
+  }
+
+  & .scalping-twap__bar-fill_buy {
+    background: var(--app-success);
+  }
+
+  & .scalping-twap__bar-fill_sell {
+    background: var(--app-danger);
+  }
+
+  & .scalping-twap__progress {
+    flex-shrink: 0;
+    color: var(--app-muted);
+    font-size: var(--scalping-head-size-sm);
+    text-align: right;
+  }
+}

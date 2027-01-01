@@ -1,0 +1,313 @@
+services:
+  densities-binance-spot:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - densities
+    env_file:
+    - ../config/densities.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/densities?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: binance
+      MARKET_TYPE: spot
+      BASE_URL: https://api.binance.com
+      WS_URL: wss://stream.binance.com/ws
+
+  densities-binance-futures:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - densities
+    env_file:
+    - ../config/densities.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/densities?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: binance
+      MARKET_TYPE: futures
+      BASE_URL: https://fapi.binance.com
+      WS_URL: wss://fstream.binance.com/public/ws
+
+  densities-bybit-spot:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - densities
+    profiles:
+    - bybit
+    env_file:
+    - ../config/densities.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/densities?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: bybit
+      MARKET_TYPE: spot
+      BASE_URL: https://api.bybit.com
+      WS_URL: wss://stream.bybit.com/v5/public/spot
+      DEPTH_LIMIT: "1000"
+
+  densities-bybit-linear:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - densities
+    profiles:
+    - bybit
+    env_file:
+    - ../config/densities.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/densities?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: bybit
+      MARKET_TYPE: linear
+      BASE_URL: https://api.bybit.com
+      WS_URL: wss://stream.bybit.com/v5/public/linear
+      DEPTH_LIMIT: "1000"
+
+  densities-bitget-spot:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - densities
+    profiles:
+    - bitget
+    env_file:
+    - ../config/densities.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/densities?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: bitget
+      MARKET_TYPE: spot
+      BASE_URL: https://api.bitget.com
+      WS_URL: wss://ws.bitget.com/v2/ws/public
+      DEPTH_LIMIT: "0"
+
+  densities-bitget-futures:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - densities
+    profiles:
+    - bitget
+    env_file:
+    - ../config/densities.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/densities?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: bitget
+      MARKET_TYPE: futures
+      BASE_URL: https://api.bitget.com
+      WS_URL: wss://ws.bitget.com/v2/ws/public
+      DEPTH_LIMIT: "0"
+
+  densities-gate-spot:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - densities
+    profiles:
+    - gate
+    env_file:
+    - ../config/densities.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/densities?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: gate
+      MARKET_TYPE: spot
+      BASE_URL: https://api.gateio.ws/api/v4
+      WS_URL: wss://api.gateio.ws/ws/v4/
+      DEPTH_LIMIT: "400"
+
+  densities-gate-futures:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - densities
+    profiles:
+    - gate
+    env_file:
+    - ../config/densities.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/densities?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: gate
+      MARKET_TYPE: futures
+      BASE_URL: https://api.gateio.ws/api/v4
+      WS_URL: wss://fx-ws.gateio.ws/v4/ws/usdt
+      DEPTH_LIMIT: "400"
+
+  densities-aster-spot:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - densities
+    profiles:
+    - aster
+    env_file:
+    - ../config/densities.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/densities?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: aster
+      MARKET_TYPE: spot
+      BASE_URL: https://sapi.asterdex.com
+      WS_URL: wss://sstream.asterdex.com/ws
+
+  densities-aster-futures:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - densities
+    profiles:
+    - aster
+    env_file:
+    - ../config/densities.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/densities?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: aster
+      MARKET_TYPE: futures
+      BASE_URL: https://fapi.asterdex.com
+      WS_URL: wss://fstream.asterdex.com/ws
+
+  densities-kucoin-spot:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - densities
+    profiles:
+    - kucoin
+    env_file:
+    - ../config/densities.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/densities?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: kucoin
+      MARKET_TYPE: spot
+      BASE_URL: https://api.kucoin.com
+      WS_URL: wss://x-push-spot.kucoin.com
+      DEPTH_LIMIT: "0"
+
+  densities-kucoin-futures:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - densities
+    profiles:
+    - kucoin
+    env_file:
+    - ../config/densities.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/densities?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: kucoin
+      MARKET_TYPE: futures
+      BASE_URL: https://api-futures.kucoin.com
+      WS_URL: wss://x-push-futures.kucoin.com
+      DEPTH_LIMIT: "0"
+
+  densities-okx-spot:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - densities
+    profiles:
+    - okx
+    env_file:
+    - ../config/densities.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/densities?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: okx
+      MARKET_TYPE: spot
+      BASE_URL: https://www.okx.com
+      WS_URL: wss://ws.okx.com:8443/ws/v5/public
+      DEPTH_LIMIT: "0"
+
+  densities-okx-swap:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - densities
+    profiles:
+    - okx
+    env_file:
+    - ../config/densities.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/densities?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: okx
+      MARKET_TYPE: swap
+      BASE_URL: https://www.okx.com
+      WS_URL: wss://ws.okx.com:8443/ws/v5/public
+      DEPTH_LIMIT: "0"
+
+  densities-api:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - densities-api
+    env_file:
+    - ../config/densities.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/densities?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SETTINGS_INTERNAL_URL: http://settings:8080

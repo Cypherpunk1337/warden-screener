@@ -1,0 +1,38 @@
+[data-ws-tooltip]::after {
+  content: attr(data-ws-tooltip);
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface-strong);
+  border: 1px solid var(--app-border);
+  color: var(--app-text);
+  font-size: 11px;
+  line-height: 1.35;
+  width: max-content;
+  max-width: min(260px, 80vw);
+  white-space: normal;
+  text-align: left;
+  pointer-events: none;
+  opacity: 0;
+  z-index: var(--z-tooltip);
+  transition: opacity 0.1s ease;
+}
+
+[data-ws-tooltip][data-ws-tooltip-placement="bottom-end"]::after {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+
+[data-ws-tooltip][data-ws-tooltip-placement="bottom-start"]::after {
+  left: 0;
+  right: auto;
+  transform: none;
+}
+
+[data-ws-tooltip]:hover::after {
+  opacity: 1;
+}

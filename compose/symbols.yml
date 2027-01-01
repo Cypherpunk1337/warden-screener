@@ -1,0 +1,12 @@
+services:
+  symbols:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - symbols
+    env_file:
+    - ../config/symbols.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/symbols?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222

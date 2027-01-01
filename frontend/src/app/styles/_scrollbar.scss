@@ -1,0 +1,29 @@
+.custom-scrollbar,
+#app {
+  @supports not selector(::-webkit-scrollbar) {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--app-overlay-rgb) / 12%) transparent;
+  }
+
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgb(var(--app-overlay-rgb) / 12%);
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--app-overlay-rgb) / 22%);
+  }
+}
+
+.custom-scrollbar {
+  overscroll-behavior: contain;
+}

@@ -1,0 +1,9 @@
+services:
+  rds:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - rds
+    environment:
+      NATS_URL: nats://nats:4222

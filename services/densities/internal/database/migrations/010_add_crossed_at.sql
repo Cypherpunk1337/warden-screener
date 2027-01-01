@@ -1,0 +1,12 @@
+-- +goose Up
+ALTER TABLE densities RENAME COLUMN first_seen_at TO crossed_1x_at;
+ALTER TABLE densities ADD COLUMN crossed_2x_at TIMESTAMPTZ;
+ALTER TABLE densities ADD COLUMN crossed_3x_at TIMESTAMPTZ;
+ALTER TABLE densities ADD COLUMN crossed_4x_at TIMESTAMPTZ;
+ALTER TABLE densities ADD COLUMN crossed_5x_at TIMESTAMPTZ;
+ALTER TABLE densities ADD COLUMN crossed_6x_at TIMESTAMPTZ;
+ALTER TABLE densities ADD COLUMN crossed_7x_at TIMESTAMPTZ;
+ALTER TABLE densities ADD COLUMN crossed_8x_at TIMESTAMPTZ;
+ALTER TABLE densities ADD COLUMN crossed_9x_at TIMESTAMPTZ;
+ALTER TABLE densities ADD COLUMN crossed_10x_at TIMESTAMPTZ;
+ALTER TABLE densities ADD COLUMN base_size NUMERIC NOT NULL DEFAULT 100000;

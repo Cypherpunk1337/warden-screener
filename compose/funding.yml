@@ -1,0 +1,152 @@
+services:
+  funding-binance-futures:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - funding
+    env_file:
+    - ../config/funding.env
+    environment:
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: binance
+      MARKET_TYPE: futures
+      WS_URL: wss://fstream.binance.com/market/ws
+
+  funding-bybit-linear:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - funding
+    profiles:
+    - bybit
+    env_file:
+    - ../config/funding.env
+    environment:
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: bybit
+      MARKET_TYPE: linear
+      WS_URL: wss://stream.bybit.com/v5/public/linear
+
+  funding-okx-swap:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - funding
+    profiles:
+    - okx
+    env_file:
+    - ../config/funding.env
+    environment:
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: okx
+      MARKET_TYPE: swap
+      WS_URL: wss://ws.okx.com:8443/ws/v5/public
+
+  funding-aster-futures:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - funding
+    profiles:
+    - aster
+    env_file:
+    - ../config/funding.env
+    environment:
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: aster
+      MARKET_TYPE: futures
+      WS_URL: wss://fstream.asterdex.com/ws
+
+  funding-hyperliquid-futures:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - funding
+    profiles:
+    - hyperliquid
+    env_file:
+    - ../config/funding.env
+    environment:
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: hyperliquid
+      MARKET_TYPE: futures
+      BASE_URL: https://api.hyperliquid.xyz
+      POLL_INTERVAL_SEC: "30"
+
+  funding-bitget-futures:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - funding
+    profiles:
+    - bitget
+    env_file:
+    - ../config/funding.env
+    environment:
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: bitget
+      MARKET_TYPE: futures
+      BASE_URL: https://api.bitget.com
+      POLL_INTERVAL_SEC: "5"
+
+  funding-kucoin-futures:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - funding
+    profiles:
+    - kucoin
+    env_file:
+    - ../config/funding.env
+    environment:
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: kucoin
+      MARKET_TYPE: futures
+      WS_URL: wss://x-push-futures.kucoin.com
+
+  funding-gate-futures:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - funding
+    profiles:
+    - gate
+    env_file:
+    - ../config/funding.env
+    environment:
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: gate
+      MARKET_TYPE: futures
+      WS_URL: wss://fx-ws.gateio.ws/v4/ws/usdt

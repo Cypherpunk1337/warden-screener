@@ -1,0 +1,17 @@
+name: warden-screener
+
+include:
+  - compose/infra.yml
+  - compose/alerts.yml
+  - compose/algo-detector.yml
+  - compose/candles.yml
+  - compose/densities.yml
+  - compose/funding.yml
+  - compose/hyperliquid-twap.yml
+  - compose/impulse.yml
+  - compose/levels.yml
+  - compose/metrics.yml
+  - compose/rds.yml
+  - compose/settings.yml
+  - compose/symbols.yml
+  - compose/uptick-detector.yml

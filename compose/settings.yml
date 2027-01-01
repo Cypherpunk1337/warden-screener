@@ -1,0 +1,12 @@
+services:
+  settings:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - settings
+    env_file:
+    - ../config/settings.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/settings?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222

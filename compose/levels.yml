@@ -1,0 +1,337 @@
+services:
+  levels-binance-futures:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - wait-for
+    - http://candles-binance-futures:8080/health/ready
+    - levels
+    env_file:
+    - ../config/levels.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/levels?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      CANDLES_API_URL: http://candles-api:8080
+      EXCHANGE: binance
+      MARKET_TYPE: futures
+
+  levels-bybit-linear:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - wait-for
+    - http://candles-bybit-linear:8080/health/ready
+    - levels
+    profiles:
+    - bybit
+    env_file:
+    - ../config/levels.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/levels?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      CANDLES_API_URL: http://candles-api:8080
+      EXCHANGE: bybit
+      MARKET_TYPE: linear
+
+  levels-okx-swap:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - wait-for
+    - http://candles-okx-swap:8080/health/ready
+    - levels
+    profiles:
+    - okx
+    env_file:
+    - ../config/levels.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/levels?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      CANDLES_API_URL: http://candles-api:8080
+      EXCHANGE: okx
+      MARKET_TYPE: swap
+
+  levels-binance-spot:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - wait-for
+    - http://candles-binance-spot:8080/health/ready
+    - levels
+    env_file:
+    - ../config/levels.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/levels?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      CANDLES_API_URL: http://candles-api:8080
+      EXCHANGE: binance
+      MARKET_TYPE: spot
+
+  levels-bybit-spot:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - wait-for
+    - http://candles-bybit-spot:8080/health/ready
+    - levels
+    profiles:
+    - bybit
+    env_file:
+    - ../config/levels.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/levels?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      CANDLES_API_URL: http://candles-api:8080
+      EXCHANGE: bybit
+      MARKET_TYPE: spot
+
+  levels-okx-spot:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - wait-for
+    - http://candles-okx-spot:8080/health/ready
+    - levels
+    profiles:
+    - okx
+    env_file:
+    - ../config/levels.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/levels?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      CANDLES_API_URL: http://candles-api:8080
+      EXCHANGE: okx
+      MARKET_TYPE: spot
+
+  levels-gate-futures:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - wait-for
+    - http://candles-gate-futures:8080/health/ready
+    - levels
+    profiles:
+    - gate
+    env_file:
+    - ../config/levels.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/levels?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      CANDLES_API_URL: http://candles-api:8080
+      EXCHANGE: gate
+      MARKET_TYPE: futures
+
+  levels-gate-spot:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - wait-for
+    - http://candles-gate-spot:8080/health/ready
+    - levels
+    profiles:
+    - gate
+    env_file:
+    - ../config/levels.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/levels?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      CANDLES_API_URL: http://candles-api:8080
+      EXCHANGE: gate
+      MARKET_TYPE: spot
+
+  levels-aster-futures:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - wait-for
+    - http://candles-aster-futures:8080/health/ready
+    - levels
+    profiles:
+    - aster
+    env_file:
+    - ../config/levels.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/levels?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      CANDLES_API_URL: http://candles-api:8080
+      EXCHANGE: aster
+      MARKET_TYPE: futures
+
+  levels-aster-spot:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - wait-for
+    - http://candles-aster-spot:8080/health/ready
+    - levels
+    profiles:
+    - aster
+    env_file:
+    - ../config/levels.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/levels?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      CANDLES_API_URL: http://candles-api:8080
+      EXCHANGE: aster
+      MARKET_TYPE: spot
+
+  levels-bitget-futures:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - wait-for
+    - http://candles-bitget-futures:8080/health/ready
+    - levels
+    profiles:
+    - bitget
+    env_file:
+    - ../config/levels.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/levels?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      CANDLES_API_URL: http://candles-api:8080
+      EXCHANGE: bitget
+      MARKET_TYPE: futures
+
+  levels-bitget-spot:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - wait-for
+    - http://candles-bitget-spot:8080/health/ready
+    - levels
+    profiles:
+    - bitget
+    env_file:
+    - ../config/levels.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/levels?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      CANDLES_API_URL: http://candles-api:8080
+      EXCHANGE: bitget
+      MARKET_TYPE: spot
+
+  levels-kucoin-futures:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - wait-for
+    - http://candles-kucoin-futures:8080/health/ready
+    - levels
+    profiles:
+    - kucoin
+    env_file:
+    - ../config/levels.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/levels?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      CANDLES_API_URL: http://candles-api:8080
+      EXCHANGE: kucoin
+      MARKET_TYPE: futures
+
+  levels-kucoin-spot:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - wait-for
+    - http://candles-kucoin-spot:8080/health/ready
+    - levels
+    profiles:
+    - kucoin
+    env_file:
+    - ../config/levels.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/levels?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      CANDLES_API_URL: http://candles-api:8080
+      EXCHANGE: kucoin
+      MARKET_TYPE: spot
+
+  levels-hyperliquid-futures:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - wait-for
+    - http://candles-hyperliquid-futures:8080/health/ready
+    - levels
+    profiles:
+    - hyperliquid
+    env_file:
+    - ../config/levels.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/levels?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      CANDLES_API_URL: http://candles-api:8080
+      EXCHANGE: hyperliquid
+      MARKET_TYPE: futures
+
+  levels-api:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - levels-api
+    env_file:
+    - ../config/levels.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/levels?sslmode=disable&pool_max_conns=8

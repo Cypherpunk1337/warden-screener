@@ -1,0 +1,38 @@
+services:
+  uptick-detector-okx-swap:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - uptick-detector
+    profiles:
+    - okx
+    env_file:
+    - ../config/uptick-detector.env
+    environment:
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: okx
+      MARKET_TYPE: swap
+      WS_URL: wss://ws.okx.com:8443/ws/v5/public
+
+  uptick-detector-bybit-linear:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - uptick-detector
+    profiles:
+    - bybit
+    env_file:
+    - ../config/uptick-detector.env
+    environment:
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: bybit
+      MARKET_TYPE: linear
+      WS_URL: wss://stream.bybit.com/v5/public/linear

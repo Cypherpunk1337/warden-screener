@@ -1,0 +1,29 @@
+services:
+  alerts:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - alerts
+    env_file:
+    - ../config/alerts.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/alerts?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SETTINGS_INTERNAL_URL: http://settings:8080
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-0}
+
+  alerts-api:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - alerts-api
+    env_file:
+    - ../config/alerts.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/alerts?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-0}

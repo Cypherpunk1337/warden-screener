@@ -1,0 +1,377 @@
+services:
+  metrics-binance-futures:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - restart-when-ready
+    - http://candles-binance-futures:8080/health/ready
+    - metrics
+    env_file:
+    - ../config/metrics.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/metrics?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      CANDLES_API_URL: http://candles-api:8080
+      EXCHANGE: binance
+      MARKET_TYPE: futures
+      WS_URL: wss://fstream.binance.com/market/ws
+      WINDOW_TRADE_WS_URL: wss://fstream.binance.com/market/ws
+
+  metrics-bybit-linear:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - restart-when-ready
+    - http://candles-bybit-linear:8080/health/ready
+    - metrics
+    profiles:
+    - bybit
+    env_file:
+    - ../config/metrics.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/metrics?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      CANDLES_API_URL: http://candles-api:8080
+      EXCHANGE: bybit
+      MARKET_TYPE: linear
+      WS_URL: wss://stream.bybit.com/v5/public/linear
+      WINDOW_TRADE_WS_URL: wss://stream.bybit.com/v5/public/linear
+
+  metrics-okx-swap:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - restart-when-ready
+    - http://candles-okx-swap:8080/health/ready
+    - metrics
+    profiles:
+    - okx
+    env_file:
+    - ../config/metrics.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/metrics?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      CANDLES_API_URL: http://candles-api:8080
+      EXCHANGE: okx
+      MARKET_TYPE: swap
+      WS_URL: wss://ws.okx.com:8443/ws/v5/public
+      WINDOW_TRADE_WS_URL: wss://ws.okx.com:8443/ws/v5/public
+
+  metrics-binance-spot:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - restart-when-ready
+    - http://candles-binance-spot:8080/health/ready
+    - metrics
+    env_file:
+    - ../config/metrics.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/metrics?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      CANDLES_API_URL: http://candles-api:8080
+      EXCHANGE: binance
+      MARKET_TYPE: spot
+      WS_URL: wss://stream.binance.com/ws
+      WINDOW_TRADE_WS_URL: wss://stream.binance.com/ws
+
+  metrics-bybit-spot:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - restart-when-ready
+    - http://candles-bybit-spot:8080/health/ready
+    - metrics
+    profiles:
+    - bybit
+    env_file:
+    - ../config/metrics.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/metrics?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      CANDLES_API_URL: http://candles-api:8080
+      EXCHANGE: bybit
+      MARKET_TYPE: spot
+      WS_URL: wss://stream.bybit.com/v5/public/spot
+      WINDOW_TRADE_WS_URL: wss://stream.bybit.com/v5/public/spot
+
+  metrics-okx-spot:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - restart-when-ready
+    - http://candles-okx-spot:8080/health/ready
+    - metrics
+    profiles:
+    - okx
+    env_file:
+    - ../config/metrics.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/metrics?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      CANDLES_API_URL: http://candles-api:8080
+      EXCHANGE: okx
+      MARKET_TYPE: spot
+      WS_URL: wss://ws.okx.com:8443/ws/v5/public
+      WINDOW_TRADE_WS_URL: wss://ws.okx.com:8443/ws/v5/public
+
+  metrics-gate-futures:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - restart-when-ready
+    - http://candles-gate-futures:8080/health/ready
+    - metrics
+    profiles:
+    - gate
+    env_file:
+    - ../config/metrics.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/metrics?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      CANDLES_API_URL: http://candles-api:8080
+      EXCHANGE: gate
+      MARKET_TYPE: futures
+      WS_URL: wss://fx-ws.gateio.ws/v4/ws/usdt
+      WINDOW_TRADE_WS_URL: wss://fx-ws.gateio.ws/v4/ws/usdt
+
+  metrics-gate-spot:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - restart-when-ready
+    - http://candles-gate-spot:8080/health/ready
+    - metrics
+    profiles:
+    - gate
+    env_file:
+    - ../config/metrics.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/metrics?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      CANDLES_API_URL: http://candles-api:8080
+      EXCHANGE: gate
+      MARKET_TYPE: spot
+      WS_URL: wss://api.gateio.ws/ws/v4/
+      WINDOW_TRADE_WS_URL: wss://api.gateio.ws/ws/v4/
+
+  metrics-aster-futures:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - restart-when-ready
+    - http://candles-aster-futures:8080/health/ready
+    - metrics
+    profiles:
+    - aster
+    env_file:
+    - ../config/metrics.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/metrics?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      CANDLES_API_URL: http://candles-api:8080
+      EXCHANGE: aster
+      MARKET_TYPE: futures
+      WS_URL: wss://fstream.asterdex.com/ws
+      WINDOW_TRADE_WS_URL: wss://fstream.asterdex.com/ws
+
+  metrics-bitget-futures:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - restart-when-ready
+    - http://candles-bitget-futures:8080/health/ready
+    - metrics
+    profiles:
+    - bitget
+    env_file:
+    - ../config/metrics.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/metrics?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      CANDLES_API_URL: http://candles-api:8080
+      EXCHANGE: bitget
+      MARKET_TYPE: futures
+      BASE_URL: https://api.bitget.com
+      TICKER_POLL_INTERVAL: 4s
+      SYMBOLS_PER_CONNECTION: "500"
+      WINDOW_TRADE_WS_URL: wss://ws.bitget.com/v2/ws/public
+
+  metrics-hyperliquid-futures:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - restart-when-ready
+    - http://candles-hyperliquid-futures:8080/health/ready
+    - metrics
+    profiles:
+    - hyperliquid
+    env_file:
+    - ../config/metrics.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/metrics?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      CANDLES_API_URL: http://candles-api:8080
+      EXCHANGE: hyperliquid
+      MARKET_TYPE: futures
+      BASE_URL: https://api.hyperliquid.xyz
+      TICKER_POLL_INTERVAL: 4s
+      SYMBOLS_PER_CONNECTION: "200"
+      WINDOW_TRADE_WS_URL: wss://api.hyperliquid.xyz/ws
+
+  metrics-kucoin-futures:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - restart-when-ready
+    - http://candles-kucoin-futures:8080/health/ready
+    - metrics
+    profiles:
+    - kucoin
+    env_file:
+    - ../config/metrics.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/metrics?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      CANDLES_API_URL: http://candles-api:8080
+      EXCHANGE: kucoin
+      MARKET_TYPE: futures
+      BASE_URL: https://api-futures.kucoin.com
+      TICKER_POLL_INTERVAL: 4s
+      SYMBOLS_PER_CONNECTION: "60"
+      WINDOW_TRADE_WS_URL: wss://x-push-futures.kucoin.com
+
+  metrics-aster-spot:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - restart-when-ready
+    - http://candles-aster-spot:8080/health/ready
+    - metrics
+    profiles:
+    - aster
+    env_file:
+    - ../config/metrics.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/metrics?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      CANDLES_API_URL: http://candles-api:8080
+      EXCHANGE: aster
+      MARKET_TYPE: spot
+      WS_URL: wss://sstream.asterdex.com/ws
+      WINDOW_TRADE_WS_URL: wss://sstream.asterdex.com/ws
+
+  metrics-bitget-spot:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - restart-when-ready
+    - http://candles-bitget-spot:8080/health/ready
+    - metrics
+    profiles:
+    - bitget
+    env_file:
+    - ../config/metrics.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/metrics?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      CANDLES_API_URL: http://candles-api:8080
+      EXCHANGE: bitget
+      MARKET_TYPE: spot
+      BASE_URL: https://api.bitget.com
+      TICKER_POLL_INTERVAL: 4s
+      SYMBOLS_PER_CONNECTION: "500"
+      WINDOW_TRADE_WS_URL: wss://ws.bitget.com/v2/ws/public
+
+  metrics-kucoin-spot:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - restart-when-ready
+    - http://candles-kucoin-spot:8080/health/ready
+    - metrics
+    profiles:
+    - kucoin
+    env_file:
+    - ../config/metrics.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/metrics?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      CANDLES_API_URL: http://candles-api:8080
+      EXCHANGE: kucoin
+      MARKET_TYPE: spot
+      BASE_URL: https://api.kucoin.com
+      TICKER_POLL_INTERVAL: 4s
+      SYMBOLS_PER_CONNECTION: "60"
+      WINDOW_TRADE_WS_URL: wss://x-push-spot.kucoin.com
+
+  metrics-api:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - metrics-api
+    env_file:
+    - ../config/metrics.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/metrics?sslmode=disable&pool_max_conns=8

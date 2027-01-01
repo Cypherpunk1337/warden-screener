@@ -1,0 +1,27 @@
+services:
+  hyperliquid-twap:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - hyperliquid-twap
+    profiles:
+    - hyperliquid
+    env_file:
+    - ../config/hyperliquid-twap.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/twap?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      HL_PROXIES: ${PROXIES:-}
+
+  hyperliquid-twap-api:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - hyperliquid-twap-api
+    env_file:
+    - ../config/hyperliquid-twap.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/twap?sslmode=disable&pool_max_conns=8
+      HL_PROXIES: ${PROXIES:-}

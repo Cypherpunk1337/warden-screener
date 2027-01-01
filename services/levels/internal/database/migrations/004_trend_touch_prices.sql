@@ -1,0 +1,2 @@
+-- +goose Up
+ALTER TABLE trend_lines ADD COLUMN IF NOT EXISTS touch_prices DOUBLE PRECISION[] NOT NULL DEFAULT '{}';

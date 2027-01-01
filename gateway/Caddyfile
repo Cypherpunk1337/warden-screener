@@ -1,0 +1,82 @@
+{
+	admin off
+	auto_https off
+}
+
+:80 {
+	encode zstd gzip
+
+	@symbols path /api/v1/symbols* /api/v1/base-assets*
+	handle @symbols {
+		reverse_proxy symbols:8080
+	}
+
+	@candles path /api/v1/binance/* /api/v1/kucoin/*
+	handle @candles {
+		reverse_proxy candles-api:8080
+	}
+
+	handle /api/v1/densities* {
+		reverse_proxy densities-api:8080
+	}
+
+	@levels path /api/v1/levels* /api/v1/trend-lines*
+	handle @levels {
+		reverse_proxy levels-api:8080
+	}
+
+	@impulse path /api/v1/impulses* /api/v1/bigtrades*
+	handle @impulse {
+		reverse_proxy impulse-api:8080
+	}
+
+	handle /api/v1/metrics* {
+		reverse_proxy metrics-api:8080
+	}
+
+	handle /api/v1/algo* {
+		reverse_proxy algo-detector-api:8080
+	}
+
+	handle /api/v1/twaps* {
+		reverse_proxy hyperliquid-twap-api:8080
+	}
+
+	@funding path_regexp funding ^/api/v1/funding/(binance|bybit|okx|gate|aster|bitget|kucoin|hyperliquid)/(futures|linear|swap)/
+	handle @funding {
+		reverse_proxy funding-{re.funding.1}-{re.funding.2}:8080 {
+			lb_try_duration 0s
+		}
+	}
+
+	@alerts path /api/v1/alerts* /api/v1/trend-alerts* /api/v1/custom-alerts*
+	handle @alerts {
+		reverse_proxy alerts-api:8080
+	}
+
+	handle /api/v1/settings* {
+		reverse_proxy settings:8080
+	}
+
+	handle /ws {
+		reverse_proxy rds:8080
+	}
+
+	handle /api/* {
+		respond 404
+	}
+
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+
+	handle_errors 502 {
+		@disabledFunding path /api/v1/funding/*
+		handle @disabledFunding {
+			header Content-Type application/json
+			respond "[]" 200
+		}
+	}
+}

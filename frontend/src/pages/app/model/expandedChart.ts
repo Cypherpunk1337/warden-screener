@@ -1,0 +1,1 @@
+export const EXPANDED_CHART_ANIMATION_MS = 350

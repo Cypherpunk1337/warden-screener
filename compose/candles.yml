@@ -1,0 +1,367 @@
+services:
+  candles-binance-futures:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - candles
+    env_file:
+    - ../config/candles.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/candles?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: binance
+      MARKET_TYPE: futures
+      BASE_URL: https://fapi.binance.com
+      WS_URL: wss://fstream.binance.com/market/ws
+      BACKFILL_PROXIES: ${PROXIES:-}
+
+  candles-bybit-linear:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - candles
+    profiles:
+    - bybit
+    env_file:
+    - ../config/candles.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/candles?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: bybit
+      MARKET_TYPE: linear
+      BASE_URL: https://api.bybit.com
+      WS_URL: wss://stream.bybit.com/v5/public/linear
+      BACKFILL_PROXIES: ${PROXIES:-}
+      BACKFILL_MAX_PARALLEL: "60"
+      BACKFILL_WEIGHT_SAFETY_RATIO: "0.85"
+
+  candles-okx-swap:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - candles
+    profiles:
+    - okx
+    env_file:
+    - ../config/candles.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/candles?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: okx
+      MARKET_TYPE: swap
+      BASE_URL: https://www.okx.com
+      WS_URL: wss://ws.okx.com:8443/ws/v5/business
+      BACKFILL_PROXIES: ${PROXIES:-}
+      BACKFILL_MAX_PARALLEL: "60"
+      BACKFILL_WEIGHT_SAFETY_RATIO: "0.85"
+
+  candles-binance-spot:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - candles
+    env_file:
+    - ../config/candles.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/candles?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: binance
+      MARKET_TYPE: spot
+      BASE_URL: https://api.binance.com
+      WS_URL: wss://stream.binance.com/ws
+      BACKFILL_PROXIES: ${PROXIES:-}
+      BACKFILL_WEIGHT_LIMIT_PER_MIN: "6000"
+
+  candles-bybit-spot:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - candles
+    profiles:
+    - bybit
+    env_file:
+    - ../config/candles.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/candles?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: bybit
+      MARKET_TYPE: spot
+      BASE_URL: https://api.bybit.com
+      WS_URL: wss://stream.bybit.com/v5/public/spot
+      BACKFILL_PROXIES: ${PROXIES:-}
+      BACKFILL_MAX_PARALLEL: "60"
+      BACKFILL_WEIGHT_SAFETY_RATIO: "0.85"
+
+  candles-okx-spot:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - candles
+    profiles:
+    - okx
+    env_file:
+    - ../config/candles.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/candles?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: okx
+      MARKET_TYPE: spot
+      BASE_URL: https://www.okx.com
+      WS_URL: wss://ws.okx.com:8443/ws/v5/business
+      BACKFILL_PROXIES: ${PROXIES:-}
+      BACKFILL_MAX_PARALLEL: "60"
+      BACKFILL_WEIGHT_SAFETY_RATIO: "0.85"
+
+  candles-gate-futures:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - candles
+    profiles:
+    - gate
+    env_file:
+    - ../config/candles.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/candles?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: gate
+      MARKET_TYPE: futures
+      BASE_URL: https://api.gateio.ws/api/v4
+      WS_URL: wss://fx-ws.gateio.ws/v4/ws/usdt
+      BACKFILL_PROXIES: ${PROXIES:-}
+      BACKFILL_MAX_PARALLEL: "60"
+      BACKFILL_WEIGHT_SAFETY_RATIO: "0.85"
+
+  candles-gate-spot:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - candles
+    profiles:
+    - gate
+    env_file:
+    - ../config/candles.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/candles?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: gate
+      MARKET_TYPE: spot
+      BASE_URL: https://api.gateio.ws/api/v4
+      WS_URL: wss://api.gateio.ws/ws/v4/
+      BACKFILL_PROXIES: ${PROXIES:-}
+      BACKFILL_MAX_PARALLEL: "60"
+      BACKFILL_WEIGHT_SAFETY_RATIO: "0.85"
+
+  candles-aster-futures:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - candles
+    profiles:
+    - aster
+    env_file:
+    - ../config/candles.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/candles?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: aster
+      MARKET_TYPE: futures
+      BASE_URL: https://fapi.asterdex.com
+      WS_URL: wss://fstream.asterdex.com/ws
+      BACKFILL_PROXIES: ${PROXIES:-}
+
+  candles-bitget-futures:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - candles
+    profiles:
+    - bitget
+    env_file:
+    - ../config/candles.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/candles?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: bitget
+      MARKET_TYPE: futures
+      BASE_URL: https://api.bitget.com
+      WS_URL: wss://ws.bitget.com/v2/ws/public
+      SYMBOLS_PER_CONNECTION: "15"
+      BACKFILL_PROXIES: ${PROXIES:-}
+      BACKFILL_MAX_PARALLEL: "60"
+      BACKFILL_WEIGHT_SAFETY_RATIO: "0.85"
+
+  candles-hyperliquid-futures:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - candles
+    profiles:
+    - hyperliquid
+    env_file:
+    - ../config/candles.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/candles?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: hyperliquid
+      MARKET_TYPE: futures
+      BASE_URL: https://api.hyperliquid.xyz
+      WS_URL: wss://api.hyperliquid.xyz/ws
+      SYMBOLS_PER_CONNECTION: "100"
+      BACKFILL_PROXIES: ${PROXIES:-}
+      BACKFILL_MAX_PARALLEL: "60"
+      BACKFILL_WEIGHT_SAFETY_RATIO: "0.85"
+
+  candles-kucoin-futures:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - candles
+    profiles:
+    - kucoin
+    env_file:
+    - ../config/candles.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/candles?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: kucoin
+      MARKET_TYPE: futures
+      BASE_URL: https://api-futures.kucoin.com
+      WS_URL: wss://x-push-futures.kucoin.com
+      SYMBOLS_PER_CONNECTION: "60"
+      BACKFILL_PROXIES: ${PROXIES:-}
+      BACKFILL_MAX_PARALLEL: "60"
+      BACKFILL_WEIGHT_SAFETY_RATIO: "0.85"
+
+  candles-aster-spot:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - candles
+    profiles:
+    - aster
+    env_file:
+    - ../config/candles.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/candles?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: aster
+      MARKET_TYPE: spot
+      BASE_URL: https://sapi.asterdex.com
+      WS_URL: wss://sstream.asterdex.com/ws
+      BACKFILL_PROXIES: ${PROXIES:-}
+
+  candles-bitget-spot:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - candles
+    profiles:
+    - bitget
+    env_file:
+    - ../config/candles.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/candles?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: bitget
+      MARKET_TYPE: spot
+      BASE_URL: https://api.bitget.com
+      WS_URL: wss://ws.bitget.com/v2/ws/public
+      SYMBOLS_PER_CONNECTION: "15"
+      BACKFILL_PROXIES: ${PROXIES:-}
+      BACKFILL_MAX_PARALLEL: "60"
+      BACKFILL_WEIGHT_SAFETY_RATIO: "0.85"
+
+  candles-kucoin-spot:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - wait-for
+    - http://symbols:8080/metrics
+    - candles
+    profiles:
+    - kucoin
+    env_file:
+    - ../config/candles.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/candles?sslmode=disable&pool_max_conns=8
+      NATS_URL: nats://nats:4222
+      SYMBOLS_API_URL: http://symbols:8080
+      EXCHANGE: kucoin
+      MARKET_TYPE: spot
+      BASE_URL: https://api.kucoin.com
+      WS_URL: wss://x-push-spot.kucoin.com
+      SYMBOLS_PER_CONNECTION: "60"
+      BACKFILL_PROXIES: ${PROXIES:-}
+      BACKFILL_MAX_PARALLEL: "60"
+      BACKFILL_WEIGHT_SAFETY_RATIO: "0.85"
+
+  candles-api:
+    extends:
+      file: base.yml
+      service: backend
+    command:
+    - candles-api
+    env_file:
+    - ../config/candles.env
+    environment:
+      DATABASE_URL: postgres://warden:warden@postgres:5432/candles?sslmode=disable&pool_max_conns=8
+      REDIS_URL: redis://redis:6379/0
+      BINANCE_PROXIES: ${PROXIES:-}
